@@ -1,0 +1,2 @@
+- ConnectX DQL reinforcement learning algorithm attempt, with a network that has 4x4 size filter layer to exploit the 4 in a row win condition
+- Inspired by the Andrew NG's implementation of reinforcement learning

@@ -100,13 +100,14 @@ def get_experiences(memory_buffer, k):
     return (states, actions, rewards, next_states, done_vals)
 
 def vectorized(board, mark=1):
-    vector = []
-    for player in board:
-      cell = [0,0,0]
-      cell[player] = 1
+    vector = [7*[None] for _ in range(6)]
+    for i, player in enumerate(board):
+      cell = [0,0]
+      if player != 0:
+        cell[player-1] = 1
       if mark == 2:
-        cell[1], cell[2] = cell[2], cell[1]
-      vector.extend(cell)
+        cell[0], cell[1] = cell[1], cell[0]
+      vector[i//7][i%7] = cell
     return vector
 
 def plot_history(point_history, **kwargs):
